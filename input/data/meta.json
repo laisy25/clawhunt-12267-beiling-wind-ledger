@@ -1,0 +1,164 @@
+{
+  "story": "北岭风书",
+  "subtitle": "2026 年度运行解剖",
+  "brand": "岚岭能源 · 北岭风电场",
+  "client": "岚岭新能源有限公司（虚构）",
+  "note": "虚构运行样本：8 台虚构风机 × 12 个月，全部数据为原创合成，不含任何真实电场、生产或个人信息。",
+  "year": 2026,
+  "capacity_mw": 4.0,
+  "turbine_count": 8,
+  "total_capacity_mw": 32.0,
+  "calendar_hours": 8760,
+  "unit_order": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08"
+  ],
+  "months": [
+    {
+      "month": 1,
+      "label": "1月",
+      "days": 31,
+      "hours": 744
+    },
+    {
+      "month": 2,
+      "label": "2月",
+      "days": 28,
+      "hours": 672
+    },
+    {
+      "month": 3,
+      "label": "3月",
+      "days": 31,
+      "hours": 744
+    },
+    {
+      "month": 4,
+      "label": "4月",
+      "days": 30,
+      "hours": 720
+    },
+    {
+      "month": 5,
+      "label": "5月",
+      "days": 31,
+      "hours": 744
+    },
+    {
+      "month": 6,
+      "label": "6月",
+      "days": 30,
+      "hours": 720
+    },
+    {
+      "month": 7,
+      "label": "7月",
+      "days": 31,
+      "hours": 744
+    },
+    {
+      "month": 8,
+      "label": "8月",
+      "days": 31,
+      "hours": 744
+    },
+    {
+      "month": 9,
+      "label": "9月",
+      "days": 30,
+      "hours": 720
+    },
+    {
+      "month": 10,
+      "label": "10月",
+      "days": 31,
+      "hours": 744
+    },
+    {
+      "month": 11,
+      "label": "11月",
+      "days": 30,
+      "hours": 720
+    },
+    {
+      "month": 12,
+      "label": "12月",
+      "days": 31,
+      "hours": 744
+    }
+  ],
+  "dirs": [
+    "N",
+    "NNE",
+    "NE",
+    "ENE",
+    "E",
+    "ESE",
+    "SE",
+    "SSE",
+    "S",
+    "SSW",
+    "SW",
+    "WSW",
+    "W",
+    "WNW",
+    "NW",
+    "NNW"
+  ],
+  "units": [
+    {
+      "id": "T01",
+      "name": "鹰嘴",
+      "altitude_m": 1286,
+      "commissioned": "2021-06"
+    },
+    {
+      "id": "T02",
+      "name": "老松",
+      "altitude_m": 1242,
+      "commissioned": "2021-06"
+    },
+    {
+      "id": "T03",
+      "name": "石门",
+      "altitude_m": 1318,
+      "commissioned": "2021-07"
+    },
+    {
+      "id": "T04",
+      "name": "风口",
+      "altitude_m": 1356,
+      "commissioned": "2021-07"
+    },
+    {
+      "id": "T05",
+      "name": "云台",
+      "altitude_m": 1402,
+      "commissioned": "2021-08"
+    },
+    {
+      "id": "T06",
+      "name": "北坡",
+      "altitude_m": 1268,
+      "commissioned": "2021-08"
+    },
+    {
+      "id": "T07",
+      "name": "望海",
+      "altitude_m": 1330,
+      "commissioned": "2022-03"
+    },
+    {
+      "id": "T08",
+      "name": "灯盏",
+      "altitude_m": 1214,
+      "commissioned": "2025-12"
+    }
+  ]
+}

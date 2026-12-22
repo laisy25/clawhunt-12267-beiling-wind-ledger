@@ -1,0 +1,6 @@
+# 北岭风书 · 文本统一 LF；位图按二进制；导出样例 CSV 保留 BOM + CRLF 原样
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+evidence/export-sample.csv -text

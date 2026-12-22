@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>北岭风书 · 2026 年度运行解剖</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="ridge" data-month="1" data-unit="" data-animating="false" data-playing="false" data-ready="false">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true" focusable="false">
+            <circle cx="14" cy="6.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M14 8.9V24M14 12.5L7.6 20M14 12.5L20.4 20M14 12.5L14 3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">岚岭能源 · 北岭风电场</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-sub">运行值班室</span>
+      </div>
+      <div class="hero-meta">2026 年度运行解剖 · 8 台 × 12 月 · 虚构样本</div>
+    </div>
+
+    <div class="hero-title-row">
+      <div class="hero-copy">
+        <p class="eyebrow">BEILING WIND LEDGER · 2026</p>
+        <h1>北岭风书<span class="title-dot" aria-hidden="true">.</span></h1>
+        <p class="lede">同一批 <b>96</b> 条「机位 × 月」记录，五种看法：山脊机位、风玫瑰、功率曲线、检修窗口、尾流热力。切换看法时，96 枚标记连续变形——像剪辑，不像翻页。</p>
+      </div>
+      <div class="hero-stamp" aria-hidden="true">
+        <span class="stamp-ring"></span>
+        <span class="stamp-line">北岭 · 风 · 二〇二六</span>
+        <span class="stamp-line small">8 × 4.0 MW · 32.0 MW</span>
+      </div>
+    </div>
+
+    <section class="kpi-grid" aria-label="年度关键读数">
+      <div class="kpi">
+        <span class="kpi-label">年发电量</span>
+        <b class="kpi-value" data-testid="kpi-total-gen">—</b>
+        <span class="kpi-sub" data-testid="kpi-total-gen-sub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">加权容量系数</span>
+        <b class="kpi-value" data-testid="kpi-cf">—</b>
+        <span class="kpi-sub" data-testid="kpi-cf-sub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">加权可利用率</span>
+        <b class="kpi-value" data-testid="kpi-avail">—</b>
+        <span class="kpi-sub" data-testid="kpi-avail-sub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">平均尾流损失率</span>
+        <b class="kpi-value" data-testid="kpi-wake">—</b>
+        <span class="kpi-sub" data-testid="kpi-wake-sub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">年度冠军</span>
+        <b class="kpi-value" data-testid="kpi-champion">—</b>
+        <span class="kpi-sub" data-testid="kpi-champion-sub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">计划检修</span>
+        <b class="kpi-value" data-testid="kpi-maint">—</b>
+        <span class="kpi-sub" data-testid="kpi-maint-sub">—</span>
+      </div>
+    </section>
+  </header>
+
+  <main id="main">
+    <div class="layout">
+      <section class="chart-card" aria-label="图表区">
+        <div class="chart-head">
+          <div class="chart-heading">
+            <p class="view-eyebrow" data-testid="view-eyebrow">视图 1 / 5</p>
+            <h2 id="chart-heading" data-testid="chart-title">机位 · 1月</h2>
+            <p class="view-subtitle" data-testid="view-subtitle">山脊机位 · 12 叶风车</p>
+          </div>
+          <div class="chart-tools">
+            <button type="button" class="btn play-btn" data-testid="play-toggle" aria-pressed="false">▶ 播放</button>
+            <label class="speed-label" for="speed-select">速度
+              <select id="speed-select" data-testid="speed-select">
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="view-tabs" role="tablist" aria-label="选择视图" data-testid="view-tabs">
+          <button type="button" role="tab" class="view-tab is-active" data-testid="view-tab" data-view="ridge" aria-selected="true" aria-controls="chart" tabindex="0">机位</button>
+          <button type="button" role="tab" class="view-tab" data-testid="view-tab" data-view="rose" aria-selected="false" aria-controls="chart" tabindex="-1">风玫瑰</button>
+          <button type="button" role="tab" class="view-tab" data-testid="view-tab" data-view="curve" aria-selected="false" aria-controls="chart" tabindex="-1">功率曲线</button>
+          <button type="button" role="tab" class="view-tab" data-testid="view-tab" data-view="maint" aria-selected="false" aria-controls="chart" tabindex="-1">检修窗口</button>
+          <button type="button" role="tab" class="view-tab" data-testid="view-tab" data-view="wake" aria-selected="false" aria-controls="chart" tabindex="-1">尾流热力</button>
+        </div>
+
+        <div class="month-group" role="radiogroup" aria-label="选择月份" data-testid="month-group">
+          <button type="button" role="radio" class="month-btn is-active" data-testid="month-btn" data-month="1" aria-checked="true" tabindex="0">1月</button>
+          <button type="button" role="radio" class="month-btn" data-testid="month-btn" data-month="2" aria-checked="false" tabindex="-1">2月</button>
+          <button type="button" role="radio" class="month-btn" data-testid="month-btn" data-month="3" aria-checked="false" tabindex="-1">3月</button>
+          <button type="button" role="radio" class="month-btn" data-testid="month-btn" data-month="4" aria-checked="false" tabindex="-1">4月</button>
+          <button type="button" role="radio" class="month-btn" data-testid="month-btn" data-month="5" aria-checked="false" tabindex="-1">5月</button>
+          <button type="button" role="radio" class="month-btn" data-testid="month-btn" data-month="6" aria-checked="false" tabindex="-1">6月</button>
+          <button type="button" role="radio" class="month-btn" data-testid="month-btn" data-month="7" aria-checked="false" tabindex="-1">7月</button>
+          <button type="button" role="radio" class="month-btn" data-testid="month-btn" data-month="8" aria-checked="false" tabindex="-1">8月</button>
+          <button type="button" role="radio" class="month-btn" data-testid="month-btn" data-month="9" aria-checked="false" tabindex="-1">9月</button>
+          <button type="button" role="radio" class="month-btn" data-testid="month-btn" data-month="10" aria-checked="false" tabindex="-1">10月</button>
+          <button type="button" role="radio" class="month-btn" data-testid="month-btn" data-month="11" aria-checked="false" tabindex="-1">11月</button>
+          <button type="button" role="radio" class="month-btn" data-testid="month-btn" data-month="12" aria-checked="false" tabindex="-1">12月</button>
+        </div>
+
+        <p class="view-hint" data-testid="view-hint">每台 12 片叶 = 12 个月，叶长 ∝ 容量系数；高亮为当前月，白边为选中机位</p>
+
+        <div class="chart-wrap" data-testid="chart-wrap">
+          <svg id="chart" data-testid="chart" role="img" aria-labelledby="chart-heading chart-desc" tabindex="0" focusable="true" width="960" height="440" viewBox="0 0 960 440">
+            <rect class="chart-bg" x="0" y="0" width="100%" height="100%" fill="#0a2427"/>
+            <g id="band-layer" aria-hidden="true"></g>
+            <g id="static-layers" aria-hidden="true"></g>
+            <g id="line-layer" aria-hidden="true"></g>
+            <g id="mark-layer"></g>
+            <g id="label-layer" aria-hidden="true"></g>
+          </svg>
+          <div class="tooltip" data-testid="tooltip" role="tooltip" hidden></div>
+        </div>
+        <p id="chart-desc" class="sr-only">北岭风电场 2026 年度运行解剖：96 条机位 × 月记录的五视图数据故事。</p>
+
+        <div class="month-readout" aria-label="本月读数">
+          <div class="mr-item">
+            <span class="mr-label">当月发电量</span>
+            <b class="mr-value" data-testid="month-total">—</b>
+          </div>
+          <div class="mr-item">
+            <span class="mr-label">当月冠军</span>
+            <b class="mr-value" data-testid="month-champ">—</b>
+          </div>
+          <div class="mr-item">
+            <span class="mr-label">当月平均风速</span>
+            <b class="mr-value" data-testid="month-wind">—</b>
+          </div>
+          <div class="mr-item">
+            <span class="mr-label">当月检修</span>
+            <b class="mr-value" data-testid="month-maint">—</b>
+          </div>
+        </div>
+        <p class="live-status" data-testid="live-status" role="status" aria-live="polite">—</p>
+      </section>
+
+      <aside class="side" aria-label="侧栏">
+        <section class="panel insight-panel">
+          <div class="panel-head">
+            <h3>本期看点</h3>
+            <span class="panel-hint">随视图 / 月份更新</span>
+          </div>
+          <p class="insight" data-testid="insight">—</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3>机位图例</h3>
+            <span class="panel-hint">按年发电量降序 · 点击聚焦</span>
+          </div>
+          <div class="legend" data-testid="legend" role="group" aria-label="机位图例"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3>机位档案</h3>
+            <span class="chip" data-testid="unit-chip">年度冠军</span>
+          </div>
+          <div class="unit-detail" data-testid="unit-detail" data-unit="T05">—</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3>带走这一页</h3>
+            <span class="panel-hint">导出 / 分享</span>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn" data-testid="export-svg">导出当前视图 SVG</button>
+            <button type="button" class="btn" data-testid="export-csv">导出数据 CSV</button>
+            <button type="button" class="btn" data-testid="copy-link">复制链接</button>
+          </div>
+          <p class="link-status" data-testid="link-status" role="status" aria-live="polite">链接含视图 / 月份 / 机位深链，可直接分享。</p>
+          <div class="toast" data-testid="toast" hidden></div>
+        </section>
+
+        <section class="panel note-panel">
+          <div class="panel-head"><h3>读图提示</h3></div>
+          <ul class="tips">
+            <li>视图切换 600ms、月份切换 420ms，可从当前插值帧打断重入。</li>
+            <li>点击任意标记：选中机位并把月份定位到该标记所在月；再点一次或 <kbd>Esc</kbd> 取消。</li>
+            <li>键盘：<kbd>←</kbd>/<kbd>→</kbd> 切月，<kbd>1</kbd>–<kbd>5</kbd> 切视图，<kbd>Space</kbd>/<kbd>P</kbd> 播放，<kbd>Esc</kbd> 取消。</li>
+            <li>数据为虚构合成，仅用于出题与评测；口径见 brief §4 与数据字典。</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <section class="table-card" aria-label="数据表">
+      <div class="table-head">
+        <div>
+          <h3>96 条「机位 × 月」记录</h3>
+          <p class="panel-hint">原始 9 列 + 派生 5 列；行序 = 月份升序 → 月度名次升序（并列按机位号）。</p>
+        </div>
+        <button type="button" class="btn" data-testid="table-toggle" aria-expanded="false" aria-controls="data-table-wrap">展开数据表</button>
+      </div>
+      <div id="data-table-wrap" data-testid="data-table-wrap" class="table-scroll" hidden>
+        <table data-testid="data-table">
+          <caption>北岭风电场 2026 年 96 条「机位 × 月」运行记录（原始字段与派生值）</caption>
+          <thead>
+            <tr>
+              <th scope="col">机位</th>
+              <th scope="col">名称</th>
+              <th scope="col">月份</th>
+              <th scope="col">发电量(MWh)</th>
+              <th scope="col">平均风速(m/s)</th>
+              <th scope="col">主导风向</th>
+              <th scope="col">容量系数(%)</th>
+              <th scope="col">等效满发小时(h)</th>
+              <th scope="col">可用小时(h)</th>
+              <th scope="col">可利用率(%)</th>
+              <th scope="col">尾流损失电量(MWh)</th>
+              <th scope="col">尾流损失率(%)</th>
+              <th scope="col">月度名次</th>
+              <th scope="col">检修天数</th>
+            </tr>
+          </thead>
+          <tbody data-testid="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <b>北岭风书</b> · 岚岭能源北岭风电场（虚构）· 2026 年度运行解剖 · 8 台 × 12 月 · 数据为虚构合成，仅用于出题与评测。
+      </div>
+      <div class="footer-meta">MIT · 96 标记 · 五视图 · 单页离线 · 零构建 · 零外链</div>
+    </footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "T01",
+    "name": "鹰嘴",
+    "altitude_m": 1286,
+    "commissioned": "2021-06",
+    "hub_x": 0.075,
+    "hub_y": 0.6,
+    "capacity_mw": 4.0,
+    "hub_height_m": 100,
+    "rotor_diameter_m": 165,
+    "note": ""
+  },
+  {
+    "id": "T02",
+    "name": "老松",
+    "altitude_m": 1242,
+    "commissioned": "2021-06",
+    "hub_x": 0.195,
+    "hub_y": 0.46,
+    "capacity_mw": 4.0,
+    "hub_height_m": 100,
+    "rotor_diameter_m": 165,
+    "note": ""
+  },
+  {
+    "id": "T03",
+    "name": "石门",
+    "altitude_m": 1318,
+    "commissioned": "2021-07",
+    "hub_x": 0.315,
+    "hub_y": 0.56,
+    "capacity_mw": 4.0,
+    "hub_height_m": 100,
+    "rotor_diameter_m": 165,
+    "note": ""
+  },
+  {
+    "id": "T04",
+    "name": "风口",
+    "altitude_m": 1356,
+    "commissioned": "2021-07",
+    "hub_x": 0.435,
+    "hub_y": 0.4,
+    "capacity_mw": 4.0,
+    "hub_height_m": 100,
+    "rotor_diameter_m": 165,
+    "note": ""
+  },
+  {
+    "id": "T05",
+    "name": "云台",
+    "altitude_m": 1402,
+    "commissioned": "2021-08",
+    "hub_x": 0.555,
+    "hub_y": 0.52,
+    "capacity_mw": 4.0,
+    "hub_height_m": 100,
+    "rotor_diameter_m": 165,
+    "note": ""
+  },
+  {
+    "id": "T06",
+    "name": "北坡",
+    "altitude_m": 1268,
+    "commissioned": "2021-08",
+    "hub_x": 0.675,
+    "hub_y": 0.36,
+    "capacity_mw": 4.0,
+    "hub_height_m": 100,
+    "rotor_diameter_m": 165,
+    "note": ""
+  },
+  {
+    "id": "T07",
+    "name": "望海",
+    "altitude_m": 1330,
+    "commissioned": "2022-03",
+    "hub_x": 0.795,
+    "hub_y": 0.48,
+    "capacity_mw": 4.0,
+    "hub_height_m": 100,
+    "rotor_diameter_m": 165,
+    "note": ""
+  },
+  {
+    "id": "T08",
+    "name": "灯盏",
+    "altitude_m": 1214,
+    "commissioned": "2025-12",
+    "hub_x": 0.915,
+    "hub_y": 0.62,
+    "capacity_mw": 4.0,
+    "hub_height_m": 100,
+    "rotor_diameter_m": 165,
+    "note": "2025-12 新投运 · 质保期免计划检修"
+  }
+]
