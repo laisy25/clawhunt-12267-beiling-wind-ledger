@@ -59,10 +59,10 @@ python -m http.server 8045 --bind 127.0.0.1
 
 ## 四、自动检查
 
-网页本身不需要 Python。可选验收环境：Python 3.14、pytest 9.2.0、Playwright 1.62.0（含 Chromium）、Pillow（截图/设计稿尺寸校验）。首次安装需要联网或离线缓存；测试在 `offline=True` 的浏览器上下文中运行，不访问网络。以包根为工作目录：
+网页本身不需要 Python。可选验收环境（版本固定，便于第三方复现）：**Python 3.14.0、pytest 9.2.0、Playwright 1.62.0（含 Chromium 151.0.7922.34）、Pillow 12.1.1**。首次安装需要联网或离线缓存；测试在 `offline=True` 的浏览器上下文中运行，不访问网络。以包根为工作目录：
 
 ```sh
-python -m pip install pytest==9.2.0 playwright==1.62.0 pillow
+python -m pip install pytest==9.2.0 playwright==1.62.0 pillow==12.1.1
 python -m playwright install chromium
 python -m pytest -q
 ```
@@ -83,7 +83,13 @@ python -m pytest -q
 | 4 素材来源与授权（覆盖训练并允许改写） | `test_sources_license_and_compliance`、`test_design_assets_and_tokens`、`test_offline_boot_no_network` |
 | 5 属指定场景与题型、不与其他单重复 | `test_identify_and_dedup`、`test_data_reproducible_from_generator` |
 
-**需求 R1–R3 → 用例映射**：逐条需求（R1 五视图/口径/读数、R2 过渡/打断/播放/键盘/选中/深链/减少动态、R3 复制/导出/手机/无障碍/工程质量）→ 具体用例的完整对照表见 `rubric.md` §三「需求 → 测试映射」；验收原文 → 用例 → 断言 → 证据见 `rubric.md` §二。
+**需求 R1–R3 → 用例映射**：逐条需求（R1 五视图/口径/读数、R2 过渡/打断/播放/键盘/选中/深链/减少动态、R3 复制/导出/手机/无障碍/工程质量）→ 具体用例的完整对照表见 `rubric.md` §三「需求 → 测试映射」；验收原文 → 用例 → 断言 → 证据见 `rubric.md` §二。速查：
+
+| 需求 | 交付物 | 代表用例 | 关键断言 |
+| --- | --- | --- | --- |
+| R1 五视图/口径/读数/数据表 | `reference/` 五视图 + `engine.js` + `oracle.py` | `test_ridge_geometry_and_highlights`、`test_rose_geometry_and_static`、`test_curve_geometry_theory_and_unit_lines`、`test_maint_geometry_bars_dots_and_band`、`test_wake_geometry_color_scale_and_legend`、`test_default_state_and_kpis`、`test_data_table_exact_and_toggle`、`test_oracle_annual_and_kpis`、`test_oracle_monthly_ties_and_champions` | 96 标记对 oracle（≤0.02px）；六 KPI/读数/60 看点逐字；14×96 表逐格；并列跳号与半入边界 |
+| R2 过渡/打断/播放/键盘/选中/深链/减少动态 | `reference/app.js` rAF 过渡 + 交互 | `test_transition_continuity_and_timing`、`test_transition_interruption_and_rapid_switch`、`test_transition_all_pairs`、`test_play_pause_speed_and_loop`、`test_keyboard_tabs_and_months`、`test_keyboard_chart_and_global`、`test_legend_select_and_archive`、`test_mark_click_selects_unit_and_month`、`test_selection_highlight_all_views`、`test_hash_deeplink_fallback_and_history`、`test_reduced_motion_instant` | 600ms easeOutCubic 中帧；打断保持当前帧；20 组两两切换；1×/2×/0.5× 与循环；roving/回绕；白边 2.4；深链回退写回；减少动态 0ms |
+| R3 复制/导出/手机/无障碍/工程质量 | `reference/` 导出与响应式 + `tests/` | `test_copy_link_success_and_fallback`、`test_export_svg_all_views_and_render`、`test_export_csv_exact_and_state_independent`、`test_mobile_layout_and_touch`、`test_desktop_viewport_layout`、`test_accessibility_contract`、`test_resize_relayout`、`test_offline_boot_no_network` | 剪贴板成功/失败降级；SVG 1200×840 自包含 + 独立渲染；CSV 逐字节；390/1440 无溢出；ARIA/焦点可见；resize 保持状态；5 文件零网络 |
 
 **离线验收说明**：成品本身零依赖，只要 Chromium 即可打开；只有跑自动检查才需要 Python 包与 Chromium。首次安装需联网，或使用离线缓存：在有网机器 `python -m pip download pytest==9.2.0 playwright==1.62.0 pillow -d wheels/`，再在干净机器 `python -m pip install --no-index --find-links wheels pytest==9.2.0 playwright==1.62.0 pillow`；Chromium 可预先放在 `PLAYWRIGHT_BROWSERS_PATH` 指向的缓存目录（`python -m playwright install chromium` 也会写入该目录）。
 

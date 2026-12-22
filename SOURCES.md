@@ -38,6 +38,8 @@
 
 **指纹算法与阈值**：`identify.py` 的 `brief` = SHA-256(`brief.md` 原始字节)；`data` = SHA-256(`input/data/wind.csv` + `turbines.json` + `meta.json` 按此顺序拼接的原始字节)；`key` = SHA-256(`brief` hex + `data` hex 的 ASCII 串)。三列任一相同即判精确重复（脚本退出 1）；`cross_check.py` 对两包内相对路径相同的每个文件逐一算 SHA-256，仅当路径与哈希同时相同才计入「逐字节相同」，>0 需复核。本包对 7 个同批题包三列指纹均不碰撞、逐文件相同数均为 0；差异表覆盖主题、数据、视图家族、交互机制、视觉与交付物六个维度。
 
+**检索范围限定**：上述去重比对覆盖的是**交付时本机可得的全部 7 个同批题包**（`deliveries/clawhunt-12269/12271/12272/12274/12275/12277/12278`），**不声称**已覆盖平台全部同场景题包；平台侧如有更多同场景题包，验收方可用 `python tests/cross_check.py --out <路径> <任意题包目录…>` 与 `python identify.py <任意同结构题包>` 复核（脚本对任意目录生效，不绑定固定清单）。
+
 ## 4. 素材获取与复现
 
 - 数据：`python input/generate.py --check`（4 个文件逐字节一致）；`wind.csv` 96 行 × 9 列；`turbines.json` 8 条；`meta.json`；`reference/data.js` 为同样原始字段的 JS 镜像。
