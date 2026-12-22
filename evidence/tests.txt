@@ -4,7 +4,7 @@
 ========================================================================
 fresh clone 复核（git clone --depth 1 公共仓库到全新目录）
 仓库：https://github.com/laisy25/clawhunt-12267-beiling-wind-ledger.git
-HEAD：dea9e5c fix: hash deep-link test reloads fresh; add fingerprint algorithm; refresh test evidence and manifest
+HEAD：0d06879 chore: refresh MANIFEST after README verified-environment update
 
 $ python input/generate.py --check
 OK: input/data/* 与 reference/data.js 均与生成器一致（4 个文件）
@@ -17,7 +17,7 @@ $ python tests/manifest.py --check
 
 $ python -m pytest -q
 .........................................                                [100%]
-41 passed in 99.08s (0:01:39)
+41 passed in 101.59s (0:01:41)
 
 $ python tests/manifest.py --check   # pytest 之后再次校验（缓存目录不计入）
 [ok] MANIFEST.sha256 与磁盘一致（52 个文件）
