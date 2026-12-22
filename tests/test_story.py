@@ -1352,7 +1352,10 @@ def test_reduced_motion_instant(reduced_app):
 
 def test_hash_deeplink_fallback_and_history(app):
     """深链：加载恢复、操作写规范 hash 不堆历史、hashchange 生效、非法值逐项回退并写回规范 hash。"""
+    # 全新加载（先离开文档，避免同文档 hash 跳转只触发 hashchange 而非初始解析）
+    app.page.goto("about:blank")
     app.goto("#view=wake&month=11&unit=T05")
+    app.wait_idle()
     st = app.state()
     assert (st["view"], st["month"], st["unit"]) == ("wake", 11, "T05")
     assert st["title"] == "尾流热力 · 11月"

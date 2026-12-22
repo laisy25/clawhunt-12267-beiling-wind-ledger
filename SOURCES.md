@@ -36,6 +36,8 @@
 
 **逐字节去重**：`python tests/cross_check.py --out evidence/cross-check.txt ../clawhunt-*` 对 7 个同批题包逐文件 SHA-256 比对，结果 **0 个逐字节相同文件**（见 `evidence/cross-check.txt`）；`identify.py` 三列指纹（brief / data / key）见 `evidence/identify.txt`。通用脚手架（`.gitignore`、`.gitattributes`、`pytest.ini`、`tests/manifest.py`、`tests/cross_check.py`、`identify.py`）已按本包重写，无逐字节相同文件；语义近似由验收方结合题面与机制人工判断，请只与有权查看的原件比较。
 
+**指纹算法与阈值**：`identify.py` 的 `brief` = SHA-256(`brief.md` 原始字节)；`data` = SHA-256(`input/data/wind.csv` + `turbines.json` + `meta.json` 按此顺序拼接的原始字节)；`key` = SHA-256(`brief` hex + `data` hex 的 ASCII 串)。三列任一相同即判精确重复（脚本退出 1）；`cross_check.py` 对两包内相对路径相同的每个文件逐一算 SHA-256，仅当路径与哈希同时相同才计入「逐字节相同」，>0 需复核。本包对 7 个同批题包三列指纹均不碰撞、逐文件相同数均为 0；差异表覆盖主题、数据、视图家族、交互机制、视觉与交付物六个维度。
+
 ## 4. 素材获取与复现
 
 - 数据：`python input/generate.py --check`（4 个文件逐字节一致）；`wind.csv` 96 行 × 9 列；`turbines.json` 8 条；`meta.json`；`reference/data.js` 为同样原始字段的 JS 镜像。
