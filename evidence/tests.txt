@@ -1,2 +1,28 @@
 .........................................                                [100%]
 41 passed in 99.29s (0:01:39)
+
+========================================================================
+fresh clone 复核（git clone --depth 1 公共仓库到全新目录）
+仓库：https://github.com/laisy25/clawhunt-12267-beiling-wind-ledger.git
+HEAD：dea9e5c fix: hash deep-link test reloads fresh; add fingerprint algorithm; refresh test evidence and manifest
+
+$ python input/generate.py --check
+OK: input/data/* 与 reference/data.js 均与生成器一致（4 个文件）
+
+$ python input/design/make_design.py --check
+[ok] 设计稿与参考成品默认视图逐字节一致（2 个文件）
+
+$ python tests/manifest.py --check
+[ok] MANIFEST.sha256 与磁盘一致（52 个文件）
+
+$ python -m pytest -q
+.........................................                                [100%]
+41 passed in 99.08s (0:01:39)
+
+$ python tests/manifest.py --check   # pytest 之后再次校验（缓存目录不计入）
+[ok] MANIFEST.sha256 与磁盘一致（52 个文件）
+
+克隆顶层目录：
+  .gitattributes  .gitignore  .pytest_cache  LICENSE  README.md  SOURCES.md  brief.md  evidence  identify.py  input  pytest.ini  reference  rubric.md  tests
+evidence/ 文件：
+  MANIFEST.sha256  cross-check.txt  desktop-curve.png  desktop-maint.png  desktop-ridge-m3-t04.png  desktop-ridge.png  desktop-rose.png  desktop-wake.png  export-curve-m1.svg  export-maint-m9.svg  export-ridge-m3.svg  export-ridge-render.png  export-rose-m1.svg  export-sample.csv  export-wake-m11.svg  identify.txt  mobile-ridge-full.png  mobile-wake-full.png  oracle.txt  summary.md  tests.txt
