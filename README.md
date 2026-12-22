@@ -83,6 +83,8 @@ python -m pytest -q
 | 4 素材来源与授权（覆盖训练并允许改写） | `test_sources_license_and_compliance`、`test_design_assets_and_tokens`、`test_offline_boot_no_network` |
 | 5 属指定场景与题型、不与其他单重复 | `test_identify_and_dedup`、`test_data_reproducible_from_generator` |
 
+**需求 R1–R3 → 用例映射**：逐条需求（R1 五视图/口径/读数、R2 过渡/打断/播放/键盘/选中/深链/减少动态、R3 复制/导出/手机/无障碍/工程质量）→ 具体用例的完整对照表见 `rubric.md` §三「需求 → 测试映射」；验收原文 → 用例 → 断言 → 证据见 `rubric.md` §二。
+
 **离线验收说明**：成品本身零依赖，只要 Chromium 即可打开；只有跑自动检查才需要 Python 包与 Chromium。首次安装需联网，或使用离线缓存：在有网机器 `python -m pip download pytest==9.2.0 playwright==1.62.0 pillow -d wheels/`，再在干净机器 `python -m pip install --no-index --find-links wheels pytest==9.2.0 playwright==1.62.0 pillow`；Chromium 可预先放在 `PLAYWRIGHT_BROWSERS_PATH` 指向的缓存目录（`python -m playwright install chromium` 也会写入该目录）。
 
 **验证环境与「干净环境」定义**：Windows 11 x64（无容器）、Python 3.14.0、pytest 9.2.0、Playwright 1.62.0（自带 Chromium 151.0.7922.34，headless）、`offline=True` 断网上下文、全新 clone/解压目录、无额外环境变量与本地缓存。fresh clone 复核（`git clone --depth 1` 到新目录）：`manifest --check`、`generate.py --check`、`make_design.py --check` 与 `python -m pytest -q` 均通过（41 passed）；原文与顶层目录树见 `evidence/tests.txt` 末尾。Linux / macOS、Firefox / WebKit、真机未实跑（见 `SOURCES.md` §5）。
@@ -104,6 +106,8 @@ python input/generate.py --check && python input/design/make_design.py --check &
 只做浏览器验收（不装 Python 包）：clone 后直接打开 `reference/index.html`，按 §二「最小启动验收」5 步核对读数与 Network；或运行 `python -m http.server 8045 --bind 127.0.0.1` 后访问 `http://127.0.0.1:8045/reference/`。
 
 **跨环境说明（为什么未跑 Linux/macOS/Firefox/WebKit）**：本机为 Windows 11 + Chromium 151，无 Linux/macOS 与 Firefox/WebKit 运行环境；任务要求本机等价实跑、不要求 Docker/CI，因此如实声明未跑而不伪造记录。参考成品为纯静态 HTML/CSS/JS（无平台相关代码）；验收方在 Linux/macOS 复跑只需执行上方「一步判定」命令（Linux 需 `python3`/`pip` 对应解释器），预期同样 `41 passed`；Firefox/WebKit 未纳入自动断言（`tests/` 只驱动 Chromium），若需跨浏览器验收，请以 `reference/index.html` 手动核对 §二 最小验收步骤。
+
+**验收环境限定**：本包的自动断言仅以 **Windows 11 x64 + Python 3.14.0 + pytest 9.2.0 + Playwright 1.62.0 + Chromium 151** 为已验证环境；Linux/macOS、Firefox/WebKit、真机、Docker/云 CI 不纳入已验证范围（已给复跑命令与最小浏览器验收步骤，不伪造运行记录）。若验收方要求其他环境，请在对应环境执行「一步判定」并以实际输出为准。
 
 **交付与工期**：仓库已就绪，中标即可验收；正式交付后 24h 内配合验收，2 天内完成 1 轮修订。
 
